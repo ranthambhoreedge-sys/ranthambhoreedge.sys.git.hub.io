@@ -3,235 +3,370 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranthambore Edge | Safari & Taxi Booking</title>
-<meta name="description" content="Book Ranthambore jungle safari, Gypsy, Canter and taxi services with Ranthambore Edge.">
+<meta name="description" content="Ranthambore Edge - Jungle Safari, Gypsy, Canter, Taxi and Sightseeing Booking.">
 <style>
+:root{--gold:#efbd39;--black:#10130f;--green:#173324;--light:#f5f0df}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#111;color:#fff}
-:root{--gold:#f7b900;--green:#173b25;--black:#10100e}
+body{background:var(--black);color:white;font-family:Arial,sans-serif;line-height:1.6}
 a{text-decoration:none;color:inherit}
-header{
- position:sticky;top:0;z-index:100;
- background:#10100e;border-bottom:3px solid var(--gold);
- display:flex;align-items:center;justify-content:space-between;
- padding:12px 4%;gap:20px;flex-wrap:wrap
-}
+.wrap{width:92%;max-width:1200px;margin:auto}
+header{position:sticky;top:0;z-index:99;background:#10130f;border-bottom:2px solid var(--gold)}
+nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-icon{font-size:45px;color:var(--gold)}
-.logo h1{font-size:27px;color:white}
-.logo h1 span{color:var(--gold)}
-.logo small{display:block;color:var(--gold);letter-spacing:2px;margin-top:5px}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{font-weight:bold;font-size:14px}
-nav a:hover{color:var(--gold)}
-.call{color:var(--gold);font-weight:bold}
-.hero{
- min-height:570px;display:flex;align-items:center;
- padding:60px 7%;
- background:
- linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.3)),
- url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=2000&q=85') center/cover;
-}
-.hero-content{max-width:680px}
-.tag{background:var(--gold);color:#111;padding:10px 18px;
- display:inline-block;font-weight:bold;border-radius:4px}
-.hero h2{font-size:clamp(42px,6vw,76px);margin:22px 0 10px;line-height:1.08}
-.hero h2 span{color:var(--gold)}
-.hero h3{font-size:30px;color:var(--gold);margin-bottom:15px}
-.hero p{font-size:18px;line-height:1.7;color:#eee}
-.btn{
- display:inline-block;background:var(--gold);color:#111;
- padding:15px 24px;border-radius:35px;font-weight:bold;margin:22px 10px 0 0;
- transition:.3s
-}
-.btn:hover{transform:translateY(-3px);background:#fff}
-.btn-outline{background:transparent;border:2px solid var(--gold);color:white}
-.features{
- display:grid;grid-template-columns:repeat(5,1fr);
- background:#171714;border-top:2px solid var(--gold);
- border-bottom:2px solid var(--gold);padding:24px 3%;gap:15px
-}
-.feature{text-align:center;color:var(--gold);font-weight:bold}
-.feature span{display:block;color:white;margin-top:8px;font-size:14px}
-.section{padding:65px 5%;text-align:center}
-.section h2{font-size:36px;margin-bottom:12px}
-.section h2 span{color:var(--gold)}
-.subtitle{color:#bbb;margin-bottom:35px;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{
- background:#20201c;border:1px solid #7d601c;
- border-radius:12px;overflow:hidden;text-align:left;
- transition:.3s
-}
-.card:hover{transform:translateY(-7px);border-color:var(--gold)}
-.card img{width:100%;height:220px;object-fit:cover}
+.logo-icon{font-size:42px;color:var(--gold)}
+.logo h2{font-family:Georgia,serif;font-size:25px}
+.logo h2 span{color:var(--gold)}
+.logo small{display:block;letter-spacing:2px;color:var(--gold);font-size:10px}
+.links{display:flex;gap:19px;align-items:center}
+.links a{font-size:13px;font-weight:bold}
+.links a:hover{color:var(--gold)}
+.call{background:var(--gold);color:#111;padding:10px 15px;border-radius:25px}
+.menu{display:none;background:none;color:var(--gold);border:1px solid var(--gold);padding:8px}
+.hero{height:620px;position:relative;display:flex;align-items:center;
+background:linear-gradient(90deg,#050a06ed,#050a0670,transparent),
+url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{width:92%;max-width:1200px;margin:auto}
+.tag{background:var(--gold);color:#111;padding:9px 15px;font-weight:bold}
+.hero h1{font: bold clamp(44px,7vw,82px) Georgia,serif;margin:25px 0 5px}
+.hero h1 span{color:var(--gold)}
+.hero h3{font-size:27px;letter-spacing:2px;color:var(--gold)}
+.hero p{max-width:600px;color:#eee;margin:18px 0;font-size:17px}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:13px 23px;border-radius:30px;font-weight:bold;margin:8px 8px 0 0;border:1px solid var(--gold)}
+.btn.outline{background:transparent;color:white}
+.btn:hover{background:white;color:#111}
+.features{display:grid;grid-template-columns:repeat(5,1fr);background:#171c16;padding:23px 3%;border-block:1px solid var(--gold);text-align:center}
+.features div{border-right:1px solid #69531d;color:var(--gold);font-size:25px}
+.features div:last-child{border:0}
+.features span{display:block;color:white;font-size:13px;font-weight:bold}
+section{padding:75px 0}
+.heading{text-align:center;margin-bottom:38px}
+.heading small{color:var(--gold);letter-spacing:3px;font-weight:bold}
+.heading h2{font: bold 39px Georgia,serif;margin:10px}
+.heading h2 span{color:var(--gold)}
+.heading p{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#1b201a;border:1px solid #56451d;border-radius:12px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
 .card-content{padding:20px}
-.card h3{color:var(--gold);font-size:22px;margin-bottom:10px}
-.card p{color:#ccc;line-height:1.6;font-size:14px}
-.card .btn{margin-top:15px;padding:12px 20px}
-.about{background:#191914;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;text-align:left}
+.card h3{font: bold 23px Georgia,serif;color:var(--gold);margin-bottom:10px}
+.card p{color:#ccc;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .about img{width:100%;border-radius:12px}
-.about p{color:#ccc;line-height:1.8;margin-top:15px}
-.contact{background:#1b291c}
-footer{text-align:center;padding:30px;background:#080807;color:#aaa}
-footer span{color:var(--gold)}
-.whatsapp{
- position:fixed;right:20px;bottom:20px;z-index:200;
- background:#20c766;color:white;border-radius:50px;
- padding:15px 20px;font-weight:bold;box-shadow:0 4px 15px #0008
+.about h2{font: bold 38px Georgia,serif}
+.about h2 span{color:var(--gold)}
+.about p{color:#bbb;margin:15px 0}
+.dark{background:#171c16}
+.booking{display:grid;grid-template-columns:1fr 1.3fr;gap:35px;align-items:center}
+.booking h2{font: bold 40px Georgia,serif}
+.booking h2 span{color:var(--gold)}
+.booking p{color:#bbb;margin-top:15px}
+.form{background:var(--light);color:#171717;padding:25px;border-radius:13px}
+.form h3{font-size:24px;margin-bottom:15px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-size:12px;font-weight:bold}
+.form input,.form select{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;margin-top:5px}
+.form button{width:100%;margin-top:15px;cursor:pointer;border:0}
+.field.full{grid-column:1/-1}
+.why{padding:24px;background:#1b201a;border:1px solid #51421f;border-radius:10px}
+.why h3{color:var(--gold);margin-bottom:8px}
+.why p{color:#bbb;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:9px}
+.cta{background:linear-gradient(110deg,#9c7017,#f1c44e);color:#111;text-align:center;padding:55px 15px}
+.cta h2{font: bold 40px Georgia,serif}
+.cta .btn{background:#111;color:white}
+footer{background:#080b08;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:25px}
+footer h3{color:var(--gold);margin-bottom:15px}
+footer p,footer li{color:#aaa;font-size:13px;margin:8px 0;list-style:none}
+.social{display:flex;gap:12px;margin-top:17px}
+.social a{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:19px}
+.social a:hover{background:var(--gold);color:#111}
+.copyright{text-align:center;border-top:1px solid #333;margin-top:30px;padding-top:20px;color:#888;font-size:12px}
+.whatsapp{position:fixed;bottom:20px;right:20px;z-index:100;background:#20c768;color:white;padding:13px 20px;border-radius:30px;font-weight:bold}
+@media(max-width:900px){
+.links{gap:10px}.links a{font-size:11px}
+.booking{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:850px){
- header{justify-content:center}
- nav{justify-content:center;gap:14px}
- .features{grid-template-columns:repeat(2,1fr)}
- .cards{grid-template-columns:repeat(2,1fr)}
- .about{grid-template-columns:1fr}
-}
-@media(max-width:550px){
- .hero{min-height:540px;padding:40px 6%}
- .hero h2{font-size:43px}
- .hero h3{font-size:23px}
- .hero p{font-size:15px}
- .cards{grid-template-columns:1fr}
- .logo h1{font-size:22px}
- nav a{font-size:12px}
- .section h2{font-size:29px}
+@media(max-width:650px){
+nav{flex-wrap:wrap;padding:12px 0}
+.menu{display:block}
+.links{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:12px 0}
+.links.show{display:flex}
+.hero{height:570px}
+.hero h1{font-size:45px}
+.features{grid-template-columns:repeat(2,1fr);gap:18px}
+.features div{border:0}
+.grid{grid-template-columns:1fr}
+.about{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.footer-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.heading h2{font-size:30px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <a href="#" class="logo">
-  <div class="logo-icon">🐅</div>
-  <div>
-   <h1>Ranthambore <span>Edge</span></h1>
-   <small>SAFARI + TAXI BOOKING</small>
-  </div>
- </a>
- <nav>
-  <a href="#">Home</a>
-  <a href="#safari">Jungle Safari</a>
-  <a href="#taxi">Taxi</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#about">About Us</a>
-  <a href="#contact">Contact</a>
-  <a class="call" href="tel:9828774146">☎ Call Now</a>
- </nav>
+<nav class="wrap">
+<a href="#home" class="logo">
+<div class="logo-icon">🐅</div>
+<div>
+<h2>Ranthambore <span>Edge</span></h2>
+<small>SAFARI + TAXI BOOKING</small>
+</div>
+</a>
+<button class="menu" onclick="document.querySelector('.links').classList.toggle('show')">☰ MENU</button>
+<div class="links">
+<a href="#home">HOME</a>
+<a href="#about">ABOUT US</a>
+<a href="#safari">RANTHAMBORE SAFARI</a>
+<a href="#sightseeing">SIGHTSEEING</a>
+<a href="#fleet">OUR FLEET</a>
+<a href="#enquiry">ENQUIRY</a>
+<a href="#contact">CONTACT</a>
+<a class="call" href="tel:+919828774146">☎ CALL NOW</a>
+</div>
+</nav>
 </header>
 
-<section class="hero">
- <div class="hero-content">
-  <span class="tag">👑 EXPLORE THE WILD BEAUTY OF RANTHAMBORE</span>
-  <h2>Ranthambore <span>Edge</span></h2>
-  <h3>Safari + Taxi Booking</h3>
-  <p>Experience the Royal Safari, Explore the Jungle
-  and Travel with Comfort. Your trusted travel partner
-  in Ranthambore.</p>
-  <a class="btn" href="https://wa.me/919828774146?text=Hello%20Ranthambore%20Edge,%20I%20want%20to%20book%20Jungle%20Safari.">🐅 Book Safari Now</a>
-  <a class="btn btn-outline" href="#taxi">🚕 Book Taxi</a>
- </div>
+<section class="hero" id="home">
+<div class="hero-content">
+<span class="tag">✦ EXPLORE THE WILD BEAUTY OF RANTHAMBORE</span>
+<h1>Ranthambore <span>Edge</span></h1>
+<h3>SAFARI + TAXI BOOKING</h3>
+<p>Experience the Royal Safari, explore the jungle and travel with comfort. Your trusted travel partner in Ranthambore.</p>
+<a class="btn" href="#safari">🐅 BOOK SAFARI NOW →</a>
+<a class="btn outline" href="#enquiry">🚕 BOOK TAXI →</a>
+</div>
 </section>
 
 <div class="features">
- <div class="feature">🛡️<span>Safe & Reliable Travel</span></div>
- <div class="feature">🚙<span>Jungle Safari Booking</span></div>
- <div class="feature">🚌<span>Gypsy & Canter Safari</span></div>
- <div class="feature">🚕<span>Taxi Pickup & Drop</span></div>
- <div class="feature">📍<span>Local Sightseeing</span></div>
+<div>🛡️<span>Safe Travel</span></div>
+<div>🐅<span>Jungle Safari</span></div>
+<div>🚙<span>Gypsy & Canter</span></div>
+<div>🚕<span>Pickup & Drop</span></div>
+<div>📍<span>Sightseeing</span></div>
 </div>
 
-<section class="section" id="safari">
- <h2>Explore <span>Jungle Safari</span></h2>
- <p class="subtitle">Discover the wild beauty of Ranthambore National Park.</p>
- <div class="cards">
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80" alt="Jungle Safari">
-   <div class="card-content">
-    <h3>Jungle Safari</h3>
-    <p>Experience an unforgettable wildlife adventure in Ranthambore.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20Jungle%20Safari%20booking.">Book Now →</a>
-   </div>
-  </div>
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=900&q=80" alt="Gypsy Safari">
-   <div class="card-content">
-    <h3>Gypsy Safari</h3>
-    <p>Enjoy a memorable jungle adventure with an open safari vehicle.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20Gypsy%20Safari%20booking.">Book Now →</a>
-   </div>
-  </div>
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=80" alt="Canter Safari">
-   <div class="card-content">
-    <h3>Canter Safari</h3>
-    <p>Explore the forest with a comfortable group safari experience.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20Canter%20Safari%20booking.">Book Now →</a>
-   </div>
-  </div>
- </div>
+<section id="about">
+<div class="wrap about">
+<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1100&q=85" alt="Ranthambore wilderness">
+<div>
+<div style="color:var(--gold);letter-spacing:3px">WELCOME TO RANTHAMBORE EDGE</div>
+<h2>Your Journey into the <span>Wild Begins Here</span></h2>
+<p>Discover the beauty of Ranthambore National Park, its wildlife and historic heritage.</p>
+<p>Ranthambore Edge provides safari enquiry assistance, taxi pickup and drop, and local sightseeing services to help you plan a memorable trip.</p>
+<a class="btn" href="#enquiry">PLAN YOUR TRIP →</a>
+</div>
+</div>
 </section>
 
-<section class="section" id="taxi">
- <h2>Taxi <span>Booking Service</span></h2>
- <p class="subtitle">Comfortable pickup, drop and sightseeing services.</p>
- <div class="cards">
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="Dzire Taxi">
-   <div class="card-content">
-    <h3>Dzire Taxi</h3>
-    <p>Comfortable taxi service for local and outstation travel.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20Dzire%20Taxi%20booking.">Book Taxi →</a>
-   </div>
-  </div>
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80" alt="Local Sightseeing">
-   <div class="card-content">
-    <h3>Local Sightseeing</h3>
-    <p>Explore Ranthambore Fort and nearby attractions.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20local%20sightseeing%20taxi.">Book Tour →</a>
-   </div>
-  </div>
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Pickup and Drop">
-   <div class="card-content">
-    <h3>Pickup & Drop</h3>
-    <p>Convenient railway station, hotel and destination transfers.</p>
-    <a class="btn" href="https://wa.me/919828774146?text=I%20want%20Pickup%20and%20Drop%20Taxi%20service.">Book Now →</a>
-   </div>
-  </div>
- </div>
+<section class="dark" id="enquiry">
+<div class="wrap booking">
+<div>
+<div style="color:var(--gold);letter-spacing:3px">LOOKING FOR TAXI OR SAFARI?</div>
+<h2>Make Your <span>Booking Enquiry</span></h2>
+<p>Fill in your journey details. Your enquiry will be sent directly to our WhatsApp.</p>
+</div>
+<form class="form" id="bookingForm">
+<h3>Book Your Taxi / Safari</h3>
+<div class="form-grid">
+<div class="field">
+<label>Name *</label>
+<input id="name" required placeholder="Your name">
+</div>
+<div class="field">
+<label>Mobile Number *</label>
+<input id="mobile" required type="tel" placeholder="Mobile number">
+</div>
+<div class="field">
+<label>Service</label>
+<select id="service">
+<option>Taxi Booking</option>
+<option>Jungle Safari</option>
+<option>Gypsy Safari</option>
+<option>Canter Safari</option>
+<option>Local Sightseeing</option>
+<option>Pickup and Drop</option>
+</select>
+</div>
+<div class="field">
+<label>Passengers</label>
+<select id="passengers">
+<option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+<option>More than 6</option>
+</select>
+</div>
+<div class="field">
+<label>Pickup</label>
+<input id="pickup" placeholder="Pickup location">
+</div>
+<div class="field">
+<label>Drop</label>
+<input id="drop" placeholder="Drop location">
+</div>
+<div class="field">
+<label>Travel Date</label>
+<input id="date" type="date">
+</div>
+<div class="field">
+<label>Vehicle</label>
+<select id="vehicle">
+<option>Swift Dzire</option>
+<option>Gypsy</option>
+<option>Canter</option>
+<option>Other / Group Vehicle</option>
+</select>
+</div>
+</div>
+<button class="btn" type="submit">SEND WHATSAPP ENQUIRY →</button>
+</form>
+</div>
 </section>
 
-<section class="section about" id="about">
- <div>
-  <h2>Welcome to <span>Ranthambore Edge</span></h2>
-  <p>Ranthambore Edge offers safari booking assistance and
-  comfortable taxi services in Ranthambore, Sawai Madhopur.
-  We help visitors plan their jungle adventures and travel
-  conveniently.</p>
-  <p>Enjoy a memorable journey with our safari and taxi services.</p>
-  <a class="btn" href="https://wa.me/919828774146">Contact Us →</a>
- </div>
- <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=85" alt="Wildlife Ranthambore">
+<section>
+<div class="wrap">
+<div class="heading">
+<small>WHY CHOOSE US</small>
+<h2>Travel with <span>Ranthambore Edge</span></h2>
+<p>Helpful service and travel assistance for your Ranthambore trip.</p>
+</div>
+<div class="grid">
+<div class="why"><h3>✦ Personal Assistance</h3><p>Get help with your journey planning and travel enquiry.</p></div>
+<div class="why"><h3>🚘 Comfortable Travel</h3><p>Taxi services for local and outstation transfers.</p></div>
+<div class="why"><h3>🐅 Safari Assistance</h3><p>Enquire about safari options and availability.</p></div>
+<div class="why"><h3>📱 WhatsApp Booking</h3><p>Send your booking details conveniently through WhatsApp.</p></div>
+<div class="why"><h3>📍 Local Support</h3><p>Plan local sightseeing around Sawai Madhopur.</p></div>
+<div class="why"><h3>₹ Clear Pricing</h3><p>Discuss the fare and route before confirming your journey.</p></div>
+</div>
+</div>
 </section>
 
-<section class="section contact" id="contact">
- <h2>Plan Your <span>Ranthambore Trip</span></h2>
- <p class="subtitle">For Safari and Taxi Booking, contact us on WhatsApp.</p>
- <h3>📞 +91 9828774146</h3>
- <a class="btn" href="https://wa.me/919828774146?text=Hello%20Ranthambore%20Edge,%20please%20help%20me%20with%20booking.">WhatsApp Now</a>
+<section class="dark" id="safari">
+<div class="wrap">
+<div class="heading">
+<small>EXPLORE THE WILD</small>
+<h2>Ranthambore <span>Jungle Safari</span></h2>
+<p>Enquire about Gypsy and Canter safari booking options.</p>
+</div>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=85" alt="Tiger">
+<div class="card-content"><h3>Jungle Safari</h3><p>Explore the wilderness and wildlife of Ranthambore.</p>
+<a class="btn" href="https://wa.me/919828774146?text=I%20want%20Jungle%20Safari%20booking%20information.">ENQUIRE NOW →</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85" alt="Forest">
+<div class="card-content"><h3>Gypsy Safari</h3><p>Ask about open jeep safari availability and booking details.</p>
+<a class="btn" href="https://wa.me/919828774146?text=I%20want%20Gypsy%20Safari%20booking.">ENQUIRE NOW →</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Forest">
+<div class="card-content"><h3>Canter Safari</h3><p>Ask about group safari options and booking details.</p>
+<a class="btn" href="https://wa.me/919828774146?text=I%20want%20Canter%20Safari%20booking.">ENQUIRE NOW →</a></div>
+</div>
+</div>
+</div>
 </section>
 
-<footer>
- <h2><span>Ranthambore Edge</span></h2>
- <p>Safari + Taxi Booking | Sawai Madhopur, Rajasthan</p>
- <p>© 2026 Ranthambore Edge. All Rights Reserved.</p>
+<section id="sightseeing">
+<div class="wrap">
+<div class="heading">
+<small>DISCOVER RANTHAMBORE</small>
+<h2>Local <span>Sightseeing</span></h2>
+</div>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1606293926075-69a00db436b1?auto=format&fit=crop&w=900&q=85" alt="Fort"><div class="card-content"><h3>Ranthambore Fort</h3><p>Plan your local sightseeing visit.</p><a class="btn" href="https://wa.me/919828774146?text=I%20need%20a%20taxi%20for%20Ranthambore%20Fort.">BOOK TAXI →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Wildlife"><div class="card-content"><h3>Nature Tours</h3><p>Explore nearby attractions and scenic places.</p><a class="btn" href="https://wa.me/919828774146?text=I%20want%20local%20sightseeing.">BOOK TOUR →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Road"><div class="card-content"><h3>Pickup & Drop</h3><p>Railway station, hotel and outstation transfers.</p><a class="btn" href="#enquiry">BOOK NOW →</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="fleet">
+<div class="wrap">
+<div class="heading"><small>TRAVEL IN COMFORT</small><h2>Our <span>Taxi Fleet</span></h2></div>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85" alt="Sedan"><div class="card-content"><h3>Swift Dzire</h3><p>Comfortable taxi for local and outstation travel.</p><a class="btn" href="https://wa.me/919828774146?text=I%20want%20Swift%20Dzire%20taxi.">ENQUIRE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="SUV"><div class="card-content"><h3>SUV Taxi</h3><p>Enquire about larger vehicle availability.</p><a class="btn" href="https://wa.me/919828774146?text=I%20need%20an%20SUV%20taxi.">ENQUIRE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85" alt="Bus"><div class="card-content"><h3>Group Vehicles</h3><p>Ask about group transport arrangements.</p><a class="btn" href="https://wa.me/919828774146?text=I%20need%20group%20transport.">ENQUIRE →</a></div></div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="wrap">
+<div class="heading"><small>MEMORIES OF THE WILD</small><h2>Photo <span>Gallery</span></h2></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=700&q=80" alt="Tiger">
+<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=700&q=80" alt="Forest">
+<img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=80" alt="Deer">
+<img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80" alt="Nature">
+</div>
+</div>
+</section>
+
+<div class="cta">
+<h2>Ready to Explore Ranthambore?</h2>
+<p>Plan your safari and taxi journey with Ranthambore Edge.</p>
+<a class="btn" href="https://wa.me/919828774146">CHAT ON WHATSAPP</a>
+</div>
+
+<footer id="contact">
+<div class="wrap footer-grid">
+<div>
+<div class="logo"><div class="logo-icon">🐅</div><div><h2>Ranthambore <span>Edge</span></h2><small>SAFARI + TAXI BOOKING</small></div></div>
+<p style="margin-top:15px">Your travel partner for Ranthambore safari enquiries, taxi and sightseeing.</p>
+<div class="social">
+<!-- Replace with your actual Facebook and Instagram page links -->
+<a href="https://www.facebook.com/" target="_blank" rel="noopener">f</a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">◎</a>
+</div>
+</div>
+<div><h3>Quick Links</h3><ul>
+<li><a href="#about">About Us</a></li><li><a href="#safari">Jungle Safari</a></li>
+<li><a href="#sightseeing">Sightseeing</a></li><li><a href="#fleet">Our Fleet</a></li>
+</ul></div>
+<div><h3>Our Services</h3><ul>
+<li>Gypsy Safari Enquiry</li><li>Canter Safari Enquiry</li>
+<li>Taxi Pickup & Drop</li><li>Local Sightseeing</li>
+</ul></div>
+<div><h3>Contact Us</h3>
+<p>Sawai Madhopur, Rajasthan</p>
+<p><a href="tel:+919828774146">+91 9828774146</a></p>
+<p><a href="mailto:ranthambhoreedge@gmail.com">ranthambhoreedge@gmail.com</a></p>
+</div>
+</div>
+<div class="wrap copyright">© 2026 Ranthambore Edge. All Rights Reserved.</div>
 </footer>
 
 <a class="whatsapp" href="https://wa.me/919828774146">☏ WhatsApp Booking</a>
 
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value;
+ const message=
+ "Hello Ranthambore Edge! Booking Enquiry:%0A"+
+ "Name: "+encodeURIComponent(val("name"))+"%0A"+
+ "Mobile: "+encodeURIComponent(val("mobile"))+"%0A"+
+ "Service: "+encodeURIComponent(val("service"))+"%0A"+
+ "Passengers: "+encodeURIComponent(val("passengers"))+"%0A"+
+ "Pickup: "+encodeURIComponent(val("pickup"))+"%0A"+
+ "Drop: "+encodeURIComponent(val("drop"))+"%0A"+
+ "Date: "+encodeURIComponent(val("date"))+"%0A"+
+ "Vehicle: "+encodeURIComponent(val("vehicle"));
+ window.open("https://wa.me/919828774146?text="+message,"_blank");
+});
+</script>
 </body>
 </html>
