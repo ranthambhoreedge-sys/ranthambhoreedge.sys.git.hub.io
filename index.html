@@ -97,9 +97,11 @@
             <div class="field"><label for="date">Travel date *</label><input id="date" name="date" type="date" required></div>
             <div class="field" id="guestsField"><label for="guests">Number of guests</label><select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
             <div class="field" id="sessionField"><label for="session">Preferred safari shift</label><select id="session" name="session"><option>Morning</option><option>Afternoon</option><option>Either shift</option></select></div>
+            <div class="field" id="safariVehicleField"><label for="safariVehicle">Safari vehicle type *</label><select id="safariVehicle" name="safariVehicle" required><option value="Gypsy">Gypsy (6-seater)</option><option value="Canter">Canter (shared safari)</option></select></div>
+            <div class="field" id="zoneField"><label for="zone">Preferred safari zone</label><select id="zone" name="zone"><option value="No preference">No preference</option><option>Zone 1</option><option>Zone 2</option><option>Zone 3</option><option>Zone 4</option><option>Zone 5</option><option>Zone 6</option><option>Zone 7</option><option>Zone 8</option><option>Zone 9</option><option>Zone 10</option></select></div>
             <div class="field" id="vehicleField" style="display:none"><label for="vehicle">Taxi requirement</label><select id="vehicle" name="vehicle"><option>Maruti Suzuki Dzire</option><option>Toyota Innova</option><option>Toyota Etios</option><option>Maruti Suzuki Ertiga</option><option>Need a vehicle suggestion</option></select></div>
-            <div class="field" id="pickupField" style="display:none"><label for="pickup">Pickup location</label><input id="pickup" name="pickup" placeholder="Hotel / station / address"></div>
-            <div class="field" id="dropField" style="display:none"><label for="drop">Drop location</label><input id="drop" name="drop" placeholder="Where are you going?"></div>
+            <div class="field" id="pickupField" style="display:none"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" placeholder="Enter pickup hotel, station or full address"></div>
+            <div class="field" id="dropField" style="display:none"><label for="drop">Drop location *</label><input id="drop" name="drop" placeholder="Enter drop destination or full address"></div>
             <div class="field full"><label for="message">Additional details</label><textarea id="message" name="message" rows="3" placeholder="Tell us any preferences or questions (optional)"></textarea></div>
           </div>
           <button class="btn form-submit" type="submit">Send Enquiry on WhatsApp&nbsp; ↗</button>
@@ -136,7 +138,10 @@
       document.getElementById("safariTab").classList.toggle("active", !taxi);
       document.getElementById("taxiTab").classList.toggle("active", taxi);
       ["vehicleField","pickupField","dropField"].forEach(id => document.getElementById(id).style.display = taxi ? "flex" : "none");
-      ["guestsField","sessionField"].forEach(id => document.getElementById(id).style.display = taxi ? "none" : "flex");
+      ["guestsField","sessionField","safariVehicleField","zoneField"].forEach(id => document.getElementById(id).style.display = taxi ? "none" : "flex");
+      document.getElementById("pickup").required = taxi;
+      document.getElementById("drop").required = taxi;
+      document.getElementById("safariVehicle").required = !taxi;
       document.getElementById("navLinks").classList.remove("open");
     }
     function selectFleet(button){
@@ -151,12 +156,13 @@
       if(!name || !phone || !date){alert("Please fill in your name, mobile number and travel date.");return;}
       let lines = ["Hello Ranthambore Edge, I would like to send a " + (bookingType === "taxi" ? "taxi" : "safari") + " enquiry.", "", "Name: " + name, "Mobile: " + phone, "Travel date: " + date];
       if(bookingType === "safari"){
-        lines.push("Number of guests: " + val("guests"), "Preferred shift: " + val("session"));
+        lines.push("Safari vehicle: " + val("safariVehicle"), "Number of guests: " + val("guests"), "Preferred shift: " + val("session"), "Preferred zone: " + val("zone"));
       }else{
-        lines.push("Taxi: " + val("vehicle"), "Pickup: " + val("pickup"), "Drop: " + val("drop"));
+        if(!val("pickup") || !val("drop")){alert("Please enter both pickup and drop locations.");return;}
+        lines.push("Taxi: " + val("vehicle"), "Pickup location: " + val("pickup"), "Drop location: " + val("drop"));
       }
       if(message) lines.push("Additional details: " + message);
-      lines.push("", "Please share availability and details. Thank you.");
+      lines.push("", "Please confirm availability, applicable rates and booking process. Safari zone, vehicle and permit are subject to availability and official confirmation. Thank you.");
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
     });
     document.getElementById("year").textContent = new Date().getFullYear();
