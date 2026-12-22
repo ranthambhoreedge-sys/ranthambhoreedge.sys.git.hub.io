@@ -23,7 +23,7 @@
     .contact{padding:75px 0}.contact-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-box h2{font:700 32px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 8px}.contact-box p{color:var(--muted);margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}.dark-btn{background:var(--forest);color:#fff}
     footer{background:#091b13;color:#d7e0d8;padding:45px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-brand{font-size:20px;font-weight:800;letter-spacing:1px;color:#fff}.footer-grid p,.footer-grid a{font-size:13px;color:#b9c8bd}.footer-grid h4{color:#e4c477;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:17px;font-size:11px;color:#8fa096;display:flex;justify-content:space-between;gap:12px}
     .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#1eaa62;color:#fff;border-radius:50px;padding:13px 18px;font-size:13px;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.22)}
-    .fleet-picker{display:none;margin:0 0 20px}.fleet-picker.show{display:block}.fleet-title{font:700 20px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 5px}.fleet-sub{font-size:12px;color:var(--muted);margin:0 0 13px}.fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fleet-option{border:2px solid #e5e6df;background:#fff;border-radius:7px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:.18s}.fleet-option:hover{border-color:#c5a04d;transform:translateY(-2px)}.fleet-option.selected{border-color:#b28a38;box-shadow:0 0 0 2px rgba(213,173,88,.18)}.fleet-option img{width:100%;height:112px;object-fit:cover;background:#f0f0eb}.fleet-option span{display:block;padding:8px 10px;font-size:12px;font-weight:800;color:var(--forest)}.fleet-option small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}.fleet-option.selected span:after{content:" ✓";color:#98732d}
+    .fleet-picker{display:none;margin:0 0 20px}.fleet-picker.show{display:block!important}.fleet-title{font:700 20px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 5px}.fleet-sub{font-size:12px;color:var(--muted);margin:0 0 13px}.fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fleet-option{border:2px solid #e5e6df;background:#fff;border-radius:7px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:.18s}.fleet-option:hover{border-color:#c5a04d;transform:translateY(-2px)}.fleet-option.selected{border-color:#b28a38;box-shadow:0 0 0 2px rgba(213,173,88,.18)}.fleet-option img{width:100%;height:125px;object-fit:cover;background:#f0f0eb}.fleet-option span{display:block;padding:8px 10px;font-size:12px;font-weight:800;color:var(--forest)}.fleet-option small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}.fleet-option.selected span:after{content:" ✓";color:#98732d}
 
     @media(max-width:850px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:18px 25px;box-shadow:0 12px 20px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{min-height:560px}.booking-grid,.about-grid{grid-template-columns:1fr;gap:35px}.about-photo{order:2}.cards{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-grid img:first-child{height:240px;grid-row:auto}.contact-box{align-items:flex-start;flex-direction:column}}
     @media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.topbar .wrap{font-size:10px}.topbar .wrap span:first-child{display:none}.topbar .wrap{justify-content:center}.nav{height:70px}.links{top:70px}.brand{font-size:17px}.hero{min-height:570px;background-position:58% center}.hero-inner{padding:75px 0 80px}.hero h1{font-size:48px}.hero p{font-size:15px}.hero-note{gap:10px;display:grid}.intro{padding-top:58px}.cards{grid-template-columns:1fr;padding-bottom:60px}.card img{height:210px}.booking{padding:60px 0}.form-card{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.about{padding:60px 0}.about-photo img{height:300px}.photo-tag{left:0}.stats{gap:18px}.gallery{padding:60px 0}.gallery-grid{grid-template-columns:1fr 1fr;gap:9px}.gallery-grid img{height:150px}.contact{padding:55px 0}.contact-box{padding:25px}.footer-grid{grid-template-columns:1fr;gap:20px}.copyright{flex-direction:column}.wa-float{right:12px;bottom:12px}}
@@ -34,7 +34,7 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#home">RANTHAMBORE EDGE<small>SAFARI • TAXI • TRAVEL</small></a>
-      <nav class="links" id="navLinks"><a href="#home">Home</a><a href="#safari">Safari</a><a href="#taxi">Taxi</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav class="links" id="navLinks"><a href="#home">Home</a><a href="#safari">Safari</a><a href="#booking" onclick="setBookingType('taxi')">Taxi</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <a class="nav-cta" href="#booking">Plan Your Trip</a>
       <button class="menu" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
@@ -73,19 +73,19 @@
           <p class="fleet-sub">Select a vehicle preference. Final vehicle is subject to availability and confirmation.</p>
           <div class="fleet-grid">
             <button class="fleet-option selected" type="button" data-vehicle="Maruti Suzuki Dzire" onclick="selectFleet(this)">
-              <img src="https://static-cdn.cars24.com/prod/auto-news24-cms/Newsroom/2024/11/06/4c76fbe2-0566-4399-8903-ad55513c2842-new-2024-maruti-suzuki-dzire-front-three-quarters-view-red-nitin.webp?dpr=2.625&format=auto&optimize=low&quality=50&w=356" alt="Maruti Suzuki Dzire">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Maruti Suzuki Dzire">
               <span>Maruti Suzuki Dzire<small>Comfort sedan</small></span>
             </button>
             <button class="fleet-option" type="button" data-vehicle="Toyota Innova" onclick="selectFleet(this)">
-              <img src="https://cdn-s3.autocarindia.com/Maruti-Suzuki/wagonr-flex-fuel/New_Crysta.png?w=640" alt="Toyota Innova Crysta">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="Toyota Innova Crysta">
               <span>Toyota Innova<small>Spacious family travel</small></span>
             </button>
             <button class="fleet-option" type="button" data-vehicle="Toyota Etios" onclick="selectFleet(this)">
-              <img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20160920123111_DSP_9248.jpg?q=75&w=728" alt="Toyota Etios">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Toyota Etios">
               <span>Toyota Etios<small>Comfort sedan</small></span>
             </button>
             <button class="fleet-option" type="button" data-vehicle="Maruti Suzuki Ertiga" onclick="selectFleet(this)">
-              <img src="https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/6a32a5853b8c0.png" alt="Maruti Suzuki Ertiga">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Maruti Suzuki Ertiga">
               <span>Maruti Suzuki Ertiga<small>Family MPV</small></span>
             </button>
           </div>
