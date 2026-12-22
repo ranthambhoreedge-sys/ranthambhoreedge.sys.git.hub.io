@@ -23,6 +23,8 @@
     .contact{padding:75px 0}.contact-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-box h2{font:700 32px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 8px}.contact-box p{color:var(--muted);margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}.dark-btn{background:var(--forest);color:#fff}
     footer{background:#091b13;color:#d7e0d8;padding:45px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-brand{font-size:20px;font-weight:800;letter-spacing:1px;color:#fff}.footer-grid p,.footer-grid a{font-size:13px;color:#b9c8bd}.footer-grid h4{color:#e4c477;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:17px;font-size:11px;color:#8fa096;display:flex;justify-content:space-between;gap:12px}
     .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#1eaa62;color:#fff;border-radius:50px;padding:13px 18px;font-size:13px;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.22)}
+    .fleet-picker{display:none;margin:0 0 20px}.fleet-picker.show{display:block}.fleet-title{font:700 20px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 5px}.fleet-sub{font-size:12px;color:var(--muted);margin:0 0 13px}.fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fleet-option{border:2px solid #e5e6df;background:#fff;border-radius:7px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:.18s}.fleet-option:hover{border-color:#c5a04d;transform:translateY(-2px)}.fleet-option.selected{border-color:#b28a38;box-shadow:0 0 0 2px rgba(213,173,88,.18)}.fleet-option img{width:100%;height:112px;object-fit:cover;background:#f0f0eb}.fleet-option span{display:block;padding:8px 10px;font-size:12px;font-weight:800;color:var(--forest)}.fleet-option small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}.fleet-option.selected span:after{content:" ✓";color:#98732d}
+
     @media(max-width:850px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:18px 25px;box-shadow:0 12px 20px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{min-height:560px}.booking-grid,.about-grid{grid-template-columns:1fr;gap:35px}.about-photo{order:2}.cards{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-grid img:first-child{height:240px;grid-row:auto}.contact-box{align-items:flex-start;flex-direction:column}}
     @media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.topbar .wrap{font-size:10px}.topbar .wrap span:first-child{display:none}.topbar .wrap{justify-content:center}.nav{height:70px}.links{top:70px}.brand{font-size:17px}.hero{min-height:570px;background-position:58% center}.hero-inner{padding:75px 0 80px}.hero h1{font-size:48px}.hero p{font-size:15px}.hero-note{gap:10px;display:grid}.intro{padding-top:58px}.cards{grid-template-columns:1fr;padding-bottom:60px}.card img{height:210px}.booking{padding:60px 0}.form-card{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.about{padding:60px 0}.about-photo img{height:300px}.photo-tag{left:0}.stats{gap:18px}.gallery{padding:60px 0}.gallery-grid{grid-template-columns:1fr 1fr;gap:9px}.gallery-grid img{height:150px}.contact{padding:55px 0}.contact-box{padding:25px}.footer-grid{grid-template-columns:1fr;gap:20px}.copyright{flex-direction:column}.wa-float{right:12px;bottom:12px}}
   </style>
@@ -66,6 +68,28 @@
       </div>
       <div class="form-card">
         <div class="tabs"><button class="tab active" id="safariTab" type="button" onclick="setBookingType('safari')">Safari Enquiry</button><button class="tab" id="taxiTab" type="button" onclick="setBookingType('taxi')">Taxi Enquiry</button></div>
+        <div class="fleet-picker" id="fleetPicker">
+          <h3 class="fleet-title">Choose Your Taxi</h3>
+          <p class="fleet-sub">Select a vehicle preference. Final vehicle is subject to availability and confirmation.</p>
+          <div class="fleet-grid">
+            <button class="fleet-option selected" type="button" data-vehicle="Maruti Suzuki Dzire" onclick="selectFleet(this)">
+              <img src="https://static-cdn.cars24.com/prod/auto-news24-cms/Newsroom/2024/11/06/4c76fbe2-0566-4399-8903-ad55513c2842-new-2024-maruti-suzuki-dzire-front-three-quarters-view-red-nitin.webp?dpr=2.625&format=auto&optimize=low&quality=50&w=356" alt="Maruti Suzuki Dzire">
+              <span>Maruti Suzuki Dzire<small>Comfort sedan</small></span>
+            </button>
+            <button class="fleet-option" type="button" data-vehicle="Toyota Innova" onclick="selectFleet(this)">
+              <img src="https://cdn-s3.autocarindia.com/Maruti-Suzuki/wagonr-flex-fuel/New_Crysta.png?w=640" alt="Toyota Innova Crysta">
+              <span>Toyota Innova<small>Spacious family travel</small></span>
+            </button>
+            <button class="fleet-option" type="button" data-vehicle="Toyota Etios" onclick="selectFleet(this)">
+              <img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20160920123111_DSP_9248.jpg?q=75&w=728" alt="Toyota Etios">
+              <span>Toyota Etios<small>Comfort sedan</small></span>
+            </button>
+            <button class="fleet-option" type="button" data-vehicle="Maruti Suzuki Ertiga" onclick="selectFleet(this)">
+              <img src="https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/6a32a5853b8c0.png" alt="Maruti Suzuki Ertiga">
+              <span>Maruti Suzuki Ertiga<small>Family MPV</small></span>
+            </button>
+          </div>
+        </div>
         <form id="bookingForm">
           <div class="form-grid">
             <div class="field"><label for="name">Your name *</label><input id="name" name="name" placeholder="Enter your name" required></div>
@@ -73,13 +97,13 @@
             <div class="field"><label for="date">Travel date *</label><input id="date" name="date" type="date" required></div>
             <div class="field" id="guestsField"><label for="guests">Number of guests</label><select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
             <div class="field" id="sessionField"><label for="session">Preferred safari shift</label><select id="session" name="session"><option>Morning</option><option>Afternoon</option><option>Either shift</option></select></div>
-            <div class="field" id="vehicleField" style="display:none"><label for="vehicle">Taxi requirement</label><select id="vehicle" name="vehicle"><option>Dzire</option><option>Need a vehicle suggestion</option></select></div>
+            <div class="field" id="vehicleField" style="display:none"><label for="vehicle">Taxi requirement</label><select id="vehicle" name="vehicle"><option>Maruti Suzuki Dzire</option><option>Toyota Innova</option><option>Toyota Etios</option><option>Maruti Suzuki Ertiga</option><option>Need a vehicle suggestion</option></select></div>
             <div class="field" id="pickupField" style="display:none"><label for="pickup">Pickup location</label><input id="pickup" name="pickup" placeholder="Hotel / station / address"></div>
             <div class="field" id="dropField" style="display:none"><label for="drop">Drop location</label><input id="drop" name="drop" placeholder="Where are you going?"></div>
             <div class="field full"><label for="message">Additional details</label><textarea id="message" name="message" rows="3" placeholder="Tell us any preferences or questions (optional)"></textarea></div>
           </div>
           <button class="btn form-submit" type="submit">Send Enquiry on WhatsApp&nbsp; ↗</button>
-          <p class="form-help">This form sends an enquiry only. Safari availability, zone, timings and booking are confirmed separately.</p>
+          <p class="form-help">This form sends an enquiry only. Vehicle availability and final fare are confirmed separately. Safari availability, zone, timings and booking are confirmed separately.</p>
         </form>
       </div>
     </div></section>
@@ -97,9 +121,9 @@
       <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=85" alt="Wild animal in natural habitat">
     </div></div></section>
 
-    <section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="kicker">Get in touch</div><h2>Ready to Explore Ranthambore?</h2><p>Tell us your plan. We would be happy to hear from you.</p><p style="margin-top:10px"><strong>Ranthambore, Sawai Madhopur, Rajasthan</strong> · +91 98287 74146</p></div><div class="contact-actions"><a class="btn dark-btn" href="https://wa.me/919828774146" target="_blank" rel="noopener">WhatsApp Us ↗</a><a class="btn" href="tel:+919828774146">Call Now</a></div></div></div></section>
+    <section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="kicker">Get in touch</div><h2>Ready to Explore Ranthambore?</h2><p>Tell us your plan. We would be happy to hear from you.</p><p style="margin-top:10px"><strong>Ranthambore, Sawai Madhopur, Rajasthan</strong> · +91 98287 74146</p><p style="margin-top:6px"><a href="mailto:Ranthambhoreedge@gmail.com">Email: Ranthambhoreedge@gmail.com</a></p></div><div class="contact-actions"><a class="btn dark-btn" href="https://wa.me/919828774146" target="_blank" rel="noopener">WhatsApp Us ↗</a><a class="btn" href="tel:+919828774146">Call Now</a></div></div></div></section>
   </main>
-  <footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">RANTHAMBORE EDGE</div><p>Safari • Taxi • Travel<br>Your local connection to Ranthambore, Sawai Madhopur.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#safari">Jungle Safari</a><a href="#taxi">Taxi & Transfers</a><a href="#about">About Us</a><a href="#booking">Booking Enquiry</a></div></div><div><h4>Contact</h4><div class="footer-links"><a href="tel:+919828774146">+91 98287 74146</a><a href="https://wa.me/919828774146">WhatsApp</a><span>Ranthambore, Sawai Madhopur, Rajasthan</span><span>Ranthambhoreedge@gmail.com</span></div></div></div><div class="copyright"><span>© <span id="year"></span> Ranthambore Edge. All rights reserved.</span><span>Safari • Taxi • Travel</span></div></div></footer>
+  <footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">RANTHAMBORE EDGE</div><p>Safari • Taxi • Travel<br>Your local connection to Ranthambore, Sawai Madhopur.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#safari">Jungle Safari</a><a href="#taxi">Taxi & Transfers</a><a href="#about">About Us</a><a href="#booking">Booking Enquiry</a></div></div><div><h4>Contact</h4><div class="footer-links"><a href="tel:+919828774146">+91 98287 74146</a><a href="https://wa.me/919828774146">WhatsApp</a><span>Ranthambore, Sawai Madhopur, Rajasthan</span><a href="mailto:Ranthambhoreedge@gmail.com">Ranthambhoreedge@gmail.com</a></div></div></div><div class="copyright"><span>© <span id="year"></span> Ranthambore Edge. All rights reserved.</span><span>Safari • Taxi • Travel</span></div></div></footer>
   <a class="wa-float" href="https://wa.me/919828774146" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
 
   <script>
@@ -108,11 +132,17 @@
     function setBookingType(type){
       bookingType = type;
       const taxi = type === "taxi";
+      document.getElementById("fleetPicker").classList.toggle("show", taxi);
       document.getElementById("safariTab").classList.toggle("active", !taxi);
       document.getElementById("taxiTab").classList.toggle("active", taxi);
       ["vehicleField","pickupField","dropField"].forEach(id => document.getElementById(id).style.display = taxi ? "flex" : "none");
       ["guestsField","sessionField"].forEach(id => document.getElementById(id).style.display = taxi ? "none" : "flex");
       document.getElementById("navLinks").classList.remove("open");
+    }
+    function selectFleet(button){
+      document.querySelectorAll(".fleet-option").forEach(option => option.classList.remove("selected"));
+      button.classList.add("selected");
+      document.getElementById("vehicle").value = button.dataset.vehicle;
     }
     document.getElementById("bookingForm").addEventListener("submit", function(e){
       e.preventDefault();
