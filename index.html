@@ -22,6 +22,9 @@
     .gallery{background:#eeede5;padding:75px 0}.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:15px;margin-top:30px}.gallery-grid img{width:100%;height:240px;object-fit:cover;border-radius:6px}.gallery-grid img:first-child{height:495px;grid-row:span 2}
     .contact{padding:75px 0}.contact-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-box h2{font:700 32px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 8px}.contact-box p{color:var(--muted);margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}.dark-btn{background:var(--forest);color:#fff}
     footer{background:#091b13;color:#d7e0d8;padding:45px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-brand{font-size:20px;font-weight:800;letter-spacing:1px;color:#fff}.footer-grid p,.footer-grid a{font-size:13px;color:#b9c8bd}.footer-grid h4{color:#e4c477;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:17px;font-size:11px;color:#8fa096;display:flex;justify-content:space-between;gap:12px}
+    
+.park-story{padding:20px 0 70px}.park-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.park-story img{width:100%;height:360px;object-fit:cover;border-radius:8px}.park-story p{color:var(--muted)}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.feature{background:#fff;border:1px solid var(--line);padding:18px;border-radius:7px}.feature strong{display:block;color:var(--forest);font:700 18px 'Playfair Display',Georgia,serif}.feature span{font-size:12px;color:var(--muted)}.steps{padding:75px 0;background:#fff}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.step{padding:25px;border:1px solid var(--line);border-radius:8px;background:var(--cream)}.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--forest);margin-bottom:12px}.step h3{font:700 20px 'Playfair Display',Georgia,serif;color:var(--forest);margin:0 0 8px}.step p{font-size:13px;color:var(--muted);margin:0}.why{padding:75px 0;background:#10291f;color:white}.why .section-title{color:white}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.why-card{border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:22px}.why-card strong{display:block;color:#e6c579;font:700 19px 'Playfair Display',Georgia,serif;margin-bottom:8px}.why-card p{font-size:13px;color:#d0dbd2;margin:0}.faq{padding:75px 0}.faq-list{max-width:850px;margin:28px auto 0;display:grid;gap:10px}.faq details{background:#fff;border:1px solid var(--line);border-radius:7px;padding:17px 20px}.faq summary{font-weight:800;color:var(--forest);cursor:pointer}.faq details p{color:var(--muted);font-size:13px;margin:10px 0 0}@media(max-width:850px){.park-story-grid{grid-template-columns:1fr}.steps-grid,.why-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.park-story{padding:5px 0 55px}.park-story img{height:260px}.feature-strip,.steps-grid,.why-grid{grid-template-columns:1fr}.steps,.why,.faq{padding:55px 0}}
+
     .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#1eaa62;color:#fff;border-radius:50px;padding:13px 18px;font-size:13px;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.22)}
     .fleet-picker{display:none;margin:0 0 20px}.fleet-picker.show{display:block!important}.fleet-title{font:700 20px "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 5px}.fleet-sub{font-size:12px;color:var(--muted);margin:0 0 13px}.fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fleet-option{border:2px solid #e5e6df;background:#fff;border-radius:7px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:.18s}.fleet-option:hover{border-color:#c5a04d;transform:translateY(-2px)}.fleet-option.selected{border-color:#b28a38;box-shadow:0 0 0 2px rgba(213,173,88,.18)}.fleet-option img{width:100%;height:125px;object-fit:cover;background:#f0f0eb}.fleet-option span{display:block;padding:8px 10px;font-size:12px;font-weight:800;color:var(--forest)}.fleet-option small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}.fleet-option.selected span:after{content:" ✓";color:#98732d}
 
@@ -55,6 +58,16 @@
       <div class="kicker">Experience Ranthambore</div><h2 class="section-title">Into the Wilderness</h2>
       <p>Explore the forests, lakes and wildlife of Ranthambore National Park. Tell us your travel dates and preferences, and our team will help you with your safari enquiry.</p>
     </div></section>
+
+    <section class="park-story"><div class="wrap park-story-grid">
+      <div><div class="kicker">Discover the destination</div><h2 class="section-title">Welcome to Ranthambore National Park</h2>
+        <p>Ranthambore is one of Rajasthan's best-known wildlife destinations, celebrated for its forests, lakes, historic ruins and rich natural habitat. A safari is an opportunity to explore this landscape and look for the wildlife that calls it home.</p>
+        <p>Plan your visit with Ranthambore Edge. Share your preferred date, safari vehicle and guest details; our team will help you with the enquiry and next steps.</p>
+        <div class="feature-strip"><div class="feature"><strong>Jeep / Gypsy</strong><span>Safari enquiry</span></div><div class="feature"><strong>Canter</strong><span>Safari enquiry</span></div><div class="feature"><strong>Local Taxi</strong><span>Travel support</span></div></div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1100&q=85" alt="Forest landscape at Ranthambore">
+    </div></section>
+
     <section class="wrap cards">
       <article class="card"><img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=85" alt="Tiger in the wild"><div class="card-body"><h3>Jungle Safari</h3><p>Enquire about available safari options, preferred date and guest details. Booking is subject to official availability and confirmation.</p><a class="text-link" href="#booking">ENQUIRE NOW →</a></div></article>
       <article class="card"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Sunlight through a forest"><div class="card-body"><h3>Explore the Forest</h3><p>Discover the natural beauty and wildlife habitat of the Ranthambore region with a memorable visit.</p><a class="text-link" href="#booking">PLAN YOUR VISIT →</a></div></article>
@@ -110,6 +123,22 @@
       </div>
     </div></section>
 
+
+    <section class="steps"><div class="wrap"><div class="kicker">Simple booking process</div><h2 class="section-title">How to Plan Your Safari</h2><p class="section-lead">Send your requirements to our team and get help with the next steps.</p>
+      <div class="steps-grid">
+        <div class="step"><b>1</b><h3>Share Your Details</h3><p>Choose your date, Gypsy or Canter, preferred shift, zone and number of guests.</p></div>
+        <div class="step"><b>2</b><h3>Get Assistance</h3><p>Our team will check the details and guide you about availability, rates and the booking process.</p></div>
+        <div class="step"><b>3</b><h3>Confirm Your Plan</h3><p>Proceed only after the safari details and official booking confirmation are clear.</p></div>
+      </div>
+    </div></section>
+    <section class="why"><div class="wrap"><div class="kicker">Your local travel connection</div><h2 class="section-title">Why Choose Ranthambore Edge?</h2>
+      <div class="why-grid">
+        <div class="why-card"><strong>Local Assistance</strong><p>Connect with a local point of contact for your Sawai Madhopur visit.</p></div>
+        <div class="why-card"><strong>Safari & Taxi Enquiries</strong><p>Discuss safari options and local transport through one simple contact.</p></div>
+        <div class="why-card"><strong>Direct Communication</strong><p>Send your trip details directly to our WhatsApp for a personal response.</p></div>
+      </div>
+    </div></section>
+
     <section class="about" id="about"><div class="wrap about-grid">
       <div class="about-photo"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1100&q=85" alt="Wildlife and nature in a forest"><div class="photo-tag">Your local Ranthambore connection</div></div>
       <div><div class="kicker">About Ranthambore Edge</div><h2 class="section-title">Travel Easy. Explore More.</h2><p>Ranthambore Edge helps travellers plan their visit to Sawai Madhopur with safari enquiry assistance and local taxi travel support. Whether you are arriving for a wildlife experience or need a comfortable local transfer, reach out and let us help plan the journey.</p><p>We believe good travel begins with clear communication, helpful local support and a memorable experience.</p><div class="stats"><div class="stat"><strong>Safari</strong><span>Enquiry support</span></div><div class="stat"><strong>Taxi</strong><span>Local transfers</span></div><div class="stat"><strong>Local</strong><span>Sawai Madhopur</span></div></div></div>
@@ -122,6 +151,16 @@
       <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=85" alt="Green forest trail">
       <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=85" alt="Wild animal in natural habitat">
     </div></div></section>
+
+
+    <section class="faq"><div class="wrap"><div class="kicker" style="text-align:center">Need to know</div><h2 class="section-title" style="text-align:center">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details><summary>Can I enquire for both Gypsy and Canter safari?</summary><p>Yes. Select your preferred safari vehicle in the enquiry form. Final availability is subject to confirmation.</p></details>
+        <details><summary>Can I request a preferred safari zone?</summary><p>Yes. You can share a preferred zone or choose No preference. Zone allocation is subject to official availability and cannot be guaranteed.</p></details>
+        <details><summary>How will I know the safari fare?</summary><p>Send your enquiry on WhatsApp. Our team will share the applicable details and explain the confirmation process.</p></details>
+        <details><summary>Can I book a taxi as well?</summary><p>Yes. Choose Taxi Enquiry and provide your vehicle preference, pickup and drop locations.</p></details>
+      </div>
+    </div></section>
 
     <section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="kicker">Get in touch</div><h2>Ready to Explore Ranthambore?</h2><p>Tell us your plan. We would be happy to hear from you.</p><p style="margin-top:10px"><strong>Ranthambore, Sawai Madhopur, Rajasthan</strong> · +91 98287 74146</p><p style="margin-top:6px"><a href="mailto:Ranthambhoreedge@gmail.com">Email: Ranthambhoreedge@gmail.com</a></p></div><div class="contact-actions"><a class="btn dark-btn" href="https://wa.me/919828774146" target="_blank" rel="noopener">WhatsApp Us ↗</a><a class="btn" href="tel:+919828774146">Call Now</a></div></div></div></section>
   </main>
