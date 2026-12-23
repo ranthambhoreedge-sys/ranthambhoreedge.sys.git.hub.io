@@ -9,7 +9,7 @@
 <style>
 :root{--gold:#efbd39;--black:#10130f;--green:#173324;--light:#f5f0df}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--black);color:white;font-family:Arial,sans-serif;line-height:1.6}
 a{text-decoration:none;color:inherit}
 .wrap{width:92%;max-width:1200px;margin:auto}
@@ -41,7 +41,7 @@ url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=c
 .features div{border-right:1px solid #69531d;color:var(--gold);font-size:25px}
 .features div:last-child{border:0}
 .features span{display:block;color:white;font-size:13px;font-weight:bold}
-section{padding:75px 0}
+section{padding:75px 0;scroll-margin-top:100px} footer[id]{scroll-margin-top:100px}
 .heading{text-align:center;margin-bottom:38px}
 .heading small{color:var(--gold);letter-spacing:3px;font-weight:bold}
 .heading h2{font: bold 39px Georgia,serif;margin:10px}
@@ -123,8 +123,8 @@ nav{flex-wrap:wrap;padding:12px 0}
 <small>SAFARI + TAXI BOOKING</small>
 </div>
 </a>
-<button class="menu" onclick="document.querySelector('.links').classList.toggle('show')">☰ MENU</button>
-<div class="links">
+<button class="menu" id="menuToggle" type="button" aria-controls="siteLinks" aria-expanded="false">☰ MENU</button>
+<div class="links" id="siteLinks">
 <a href="#home">HOME</a>
 <a href="#about">ABOUT US</a>
 <a href="#safari">RANTHAMBORE SAFARI</a>
@@ -352,21 +352,60 @@ nav{flex-wrap:wrap;padding:12px 0}
 <a class="whatsapp" href="https://wa.me/919828774146">☏ WhatsApp Booking</a>
 
 <script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
- e.preventDefault();
- const val=id=>document.getElementById(id).value;
- const message=
- "Hello Ranthambore Edge! Booking Enquiry:%0A"+
- "Name: "+encodeURIComponent(val("name"))+"%0A"+
- "Mobile: "+encodeURIComponent(val("mobile"))+"%0A"+
- "Service: "+encodeURIComponent(val("service"))+"%0A"+
- "Passengers: "+encodeURIComponent(val("passengers"))+"%0A"+
- "Pickup: "+encodeURIComponent(val("pickup"))+"%0A"+
- "Drop: "+encodeURIComponent(val("drop"))+"%0A"+
- "Date: "+encodeURIComponent(val("date"))+"%0A"+
- "Vehicle: "+encodeURIComponent(val("vehicle"));
- window.open("https://wa.me/919828774146?text="+message,"_blank");
-});
+(function () {
+  const menuButton = document.getElementById("menuToggle");
+  const siteLinks = document.getElementById("siteLinks");
+
+  if (menuButton && siteLinks) {
+    menuButton.addEventListener("click", function () {
+      const isOpen = siteLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    siteLinks.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        siteLinks.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      const targetId = link.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const target = document.getElementById(decodeURIComponent(targetId.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", targetId);
+    });
+  });
+
+  const bookingForm = document.getElementById("bookingForm");
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const val = function (id) {
+        const field = document.getElementById(id);
+        return field ? field.value.trim() : "";
+      };
+      const message = [
+        "Hello Ranthambore Edge! Booking Enquiry:",
+        "Name: " + val("name"),
+        "Mobile: " + val("mobile"),
+        "Service: " + val("service"),
+        "Passengers: " + val("passengers"),
+        "Pickup: " + val("pickup"),
+        "Drop: " + val("drop"),
+        "Date: " + val("date"),
+        "Vehicle: " + val("vehicle")
+      ].join("\n");
+      const whatsappUrl = "https://wa.me/919828774146?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  }
+})();
 </script>
 </body>
 </html>
