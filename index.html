@@ -9,7 +9,7 @@
 <style>
 :root{--gold:#efbd39;--black:#10130f;--green:#173324;--light:#f5f0df}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{scroll-behavior:smooth}
 body{background:var(--black);color:white;font-family:Arial,sans-serif;line-height:1.6}
 a{text-decoration:none;color:inherit}
 .wrap{width:92%;max-width:1200px;margin:auto}
@@ -41,7 +41,7 @@ url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=c
 .features div{border-right:1px solid #69531d;color:var(--gold);font-size:25px}
 .features div:last-child{border:0}
 .features span{display:block;color:white;font-size:13px;font-weight:bold}
-section{padding:75px 0;scroll-margin-top:100px} footer[id]{scroll-margin-top:100px}
+section{padding:75px 0}
 .heading{text-align:center;margin-bottom:38px}
 .heading small{color:var(--gold);letter-spacing:3px;font-weight:bold}
 .heading h2{font: bold 39px Georgia,serif;margin:10px}
@@ -110,6 +110,31 @@ nav{flex-wrap:wrap;padding:12px 0}
 .field.full{grid-column:auto}
 .heading h2{font-size:30px}
 }
+
+.sight-intro{max-width:900px;margin:0 auto 34px;color:#c9c9c1;text-align:center}
+.sight-block{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;margin:34px 0 55px;background:#171c16;border:1px solid #56451d;border-radius:14px;overflow:hidden}
+.sight-block.reverse{grid-template-columns:1.1fr 1fr}
+.sight-block img{width:100%;height:100%;min-height:330px;object-fit:cover;display:block}
+.sight-copy{padding:28px}
+.sight-copy h3{font: bold 29px Georgia,serif;color:var(--gold);margin-bottom:12px}
+.sight-copy h4{color:var(--gold);margin:20px 0 7px}
+.sight-copy p,.sight-copy li{color:#d0d0c8;font-size:14px;margin:9px 0}
+.sight-copy ul{padding-left:20px}
+.sight-note{background:#24291f;border-left:3px solid var(--gold);padding:14px 17px;margin-top:17px;color:#eee;font-size:13px}
+.place-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.place-card{background:#1b201a;border:1px solid #56451d;border-radius:12px;overflow:hidden}
+.place-card img{width:100%;height:190px;object-fit:cover;display:block}
+.place-card div{padding:18px}
+.place-card h3{color:var(--gold);font: bold 21px Georgia,serif;margin-bottom:8px}
+.place-card p{color:#ccc;font-size:13px}
+.sight-subtitle{font: bold 30px Georgia,serif;color:white;text-align:center;margin:50px 0 12px}
+.sight-subtitle span{color:var(--gold)}
+.sight-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.sight-list div{padding:19px;background:#1b201a;border:1px solid #51421f;border-radius:10px}
+.sight-list h3{color:var(--gold);font-size:18px;margin-bottom:5px}
+.sight-list p{color:#bbb;font-size:13px}
+@media(max-width:760px){.sight-block,.sight-block.reverse{grid-template-columns:1fr}.sight-block img{min-height:220px;height:230px}.place-grid,.sight-list{grid-template-columns:1fr}.sight-copy{padding:21px}}
+
 </style>
 </head>
 <body>
@@ -128,7 +153,7 @@ nav{flex-wrap:wrap;padding:12px 0}
 <a href="#home">HOME</a>
 <a href="#about">ABOUT US</a>
 <a href="#safari">RANTHAMBORE SAFARI</a>
-<a href="#sightseeing">SIGHTSEEING</a>
+<a href="#sightseeing">RANTHAMBORE SIGHTSEEING</a>
 <a href="#fleet">OUR FLEET</a>
 <a href="#enquiry">ENQUIRY</a>
 <a href="#contact">CONTACT</a>
@@ -278,17 +303,98 @@ nav{flex-wrap:wrap;padding:12px 0}
 </div>
 </section>
 
-<section id="sightseeing">
+<section id="sightseeing" class="dark">
 <div class="wrap">
-<div class="heading">
-<small>DISCOVER RANTHAMBORE</small>
-<h2>Local <span>Sightseeing</span></h2>
-</div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1606293926075-69a00db436b1?auto=format&fit=crop&w=900&q=85" alt="Fort"><div class="card-content"><h3>Ranthambore Fort</h3><p>Plan your local sightseeing visit.</p><a class="btn" href="https://wa.me/919828774146?text=I%20need%20a%20taxi%20for%20Ranthambore%20Fort.">BOOK TAXI →</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Wildlife"><div class="card-content"><h3>Nature Tours</h3><p>Explore nearby attractions and scenic places.</p><a class="btn" href="https://wa.me/919828774146?text=I%20want%20local%20sightseeing.">BOOK TOUR →</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Road"><div class="card-content"><h3>Pickup & Drop</h3><p>Railway station, hotel and outstation transfers.</p><a class="btn" href="#enquiry">BOOK NOW →</a></div></div>
-</div>
+  <div class="heading">
+    <small>EXPLORE BEYOND THE JUNGLE</small>
+    <h2>Ranthambore <span>Sightseeing</span></h2>
+    <p>Discover rivers, forts, temples, lakes and the heritage of Sawai Madhopur.</p>
+  </div>
+
+  <p class="sight-intro">Make more of your Ranthambore holiday with local sightseeing experiences. From a boat safari on the Chambal River to the historic Ranthambore Fort and peaceful lakes, explore the region at your own pace with taxi assistance from Ranthambore Edge.</p>
+
+  <h2 class="sight-subtitle"><span>Ranthambore National Park</span> & Nearby Experiences</h2>
+
+  <article class="sight-block">
+    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1100&q=85" alt="River and wildlife habitat near Ranthambore">
+    <div class="sight-copy">
+      <h3>Chambal River Safari</h3>
+      <p>National Chambal Sanctuary, also known as National Chambal Gharial Wildlife Sanctuary, is famous among visitors for its boat safari experience. The sanctuary protects gharials, marsh crocodiles (muggers), several species of turtles and a rich variety of resident and migratory birds.</p>
+      <p>Birdlife in the sanctuary includes Indian skimmers, greater thick-knees and lapwings. The river landscape offers a memorable opportunity to observe wildlife in its natural habitat, including the endangered gharial.</p>
+      <h4>Timings of Chambal Safari</h4>
+      <p>Boat safari trips are generally offered at multiple times during the day. Commonly published visitor timings run from around 8:00 AM to 5:00 PM, with trips lasting approximately one hour. Timings, operating days and availability can change by season and local administration.</p>
+      <div class="sight-note">Enjoy a boat ride along the river without transport worries or haggling. Look out for gharials, marsh crocodiles, turtles and many species of birds. Please confirm current safari timings and tickets before travelling.</div>
+      <a class="btn" href="https://wa.me/919828774146?text=Hello%20Ranthambore%20Edge%2C%20I%20want%20to%20enquire%20about%20Chambal%20River%20Safari%20and%20taxi.">ENQUIRE FOR CHAMBAL SAFARI →</a>
+    </div>
+  </article>
+
+  <h2 class="sight-subtitle"><span>Ranthambore Sightseeing</span></h2>
+
+  <article class="sight-block reverse">
+    <div class="sight-copy">
+      <h3>Ranthambore Fort</h3>
+      <p>Ranthambore Fort stands within Ranthambore National Park near Sawai Madhopur, Rajasthan. With a history associated with the Chauhan rulers, the fort is an important part of the region's heritage and is included in the UNESCO-listed Hill Forts of Rajasthan.</p>
+      <p>Spread across a dramatic hilltop setting, the fort complex features historic gateways, temples, mosques, cenotaphs, stepwells and architectural remains. Notable structures include Badal Mahal, Hammir Court and the 32 Pillared Chhatri.</p>
+      <h4>Timings of Ranthambore Fort</h4>
+      <ul>
+        <li>October (10th–31st): Morning 6:30 AM–10:00 AM; Evening 2:30 PM–6:00 PM.</li>
+        <li>November–January: Morning 7:00 AM–10:30 AM; Evening 2:00 PM–5:30 PM.</li>
+        <li>February–March: Morning 6:30 AM–10:00 AM; Evening 2:30 PM–6:00 PM.</li>
+        <li>Summer season timings may vary; confirm locally before your visit.</li>
+      </ul>
+      <div class="sight-note">Fort access and visiting hours may change due to season, weather or local rules. Please verify the current timings before departure.</div>
+      <a class="btn" href="https://wa.me/919828774146?text=Hello%20Ranthambore%20Edge%2C%20I%20need%20a%20taxi%20for%20Ranthambore%20Fort%20sightseeing.">BOOK TAXI FOR FORT →</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1606293926075-69a00db436b1?auto=format&fit=crop&w=1100&q=85" alt="Historic fort architecture">
+  </article>
+
+  <h2 class="sight-subtitle"><span>Other Places To Visit</span> In Ranthambore</h2>
+  <p class="sight-intro">Add these popular attractions to your Ranthambore sightseeing plan. Ask us about local taxi pickup, drop and a comfortable route for your day.</p>
+
+  <div class="place-grid">
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1606293926075-69a00db436b1?auto=format&fit=crop&w=900&q=85" alt="Historic ruins">
+      <div><h3>Raj Bagh Ruins</h3><p>Located between Padam Talao and Raj Bagh Talao, these atmospheric ruins feature old arches, domes and palace remains that add a royal touch to the park landscape.</p></div>
+    </article>
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Indian temple">
+      <div><h3>Trinetra Ganesh Temple</h3><p>A revered temple inside Ranthambore Fort, dedicated to Lord Ganesha. It is associated with local legends of King Hammir and attracts devotees throughout the year.</p></div>
+    </article>
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1566127444979-b6d6b2b3f9b2?auto=format&fit=crop&w=900&q=85" alt="Natural history museum">
+      <div><h3>Rajiv Gandhi Regional Museum</h3><p>The Regional Museum of Natural History near Ramsinghpura showcases the plants, animals and geology of western India. It is around 9 km from Sawai Madhopur city.</p></div>
+    </article>
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Forest and lake landscape">
+      <div><h3>Jogi Mahal</h3><p>Situated beside Padam Talao in the national park, Jogi Mahal is a well-known heritage landmark admired for its setting and views of the surrounding landscape.</p></div>
+    </article>
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Lake and wildlife">
+      <div><h3>Padam Talao</h3><p>One of the largest lakes in Ranthambore National Park. The lake is known for its scenic setting, seasonal water lilies and wildlife activity around its banks.</p></div>
+    </article>
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Wetland and scenic landscape">
+      <div><h3>Surwal Lake</h3><p>A seasonal lake near Sawai Madhopur, popular with birdwatchers for its peaceful wetland setting and opportunities to see migratory birds, especially in the cooler months.</p></div>
+    </article>
+  </div>
+
+  <h2 class="sight-subtitle"><span>Things To Do</span> In Ranthambore</h2>
+  <p class="sight-intro">Plan a day of nature, wildlife and heritage experiences. Availability of activities depends on local operators, park rules and season.</p>
+  <div class="sight-list">
+    <div><h3>Nature Sightseeing</h3><p>Explore the region's scenic landscapes and heritage spots.</p></div>
+    <div><h3>Chambal Crocodile Safari</h3><p>Enjoy a guided boat ride subject to local operation and availability.</p></div>
+    <div><h3>Village Experience</h3><p>Discover local culture and rural life with a planned visit.</p></div>
+    <div><h3>Jeep Safari</h3><p>Enquire about official Ranthambore jungle safari permits.</p></div>
+    <div><h3>Bird Watching</h3><p>Look for resident and migratory birds around local wetlands.</p></div>
+    <div><h3>Fort Sightseeing</h3><p>Explore the history and architecture of Ranthambore Fort.</p></div>
+  </div>
+
+  <div class="cta" style="border-radius:14px;margin-top:55px">
+    <h2>Book Your Ranthambore Sightseeing Taxi</h2>
+    <p>Enjoy the attractions of Ranthambore without transport worries. Share your pickup, drop and travel date with us.</p>
+    <a class="btn" href="#enquiry">BOOK YOUR TAXI →</a>
+    <a class="btn" href="https://wa.me/919828774146?text=Hello%20Ranthambore%20Edge%2C%20I%20want%20to%20book%20a%20sightseeing%20taxi.">WHATSAPP ENQUIRY</a>
+  </div>
 </div>
 </section>
 
@@ -358,11 +464,10 @@ nav{flex-wrap:wrap;padding:12px 0}
 
   if (menuButton && siteLinks) {
     menuButton.addEventListener("click", function () {
-      const isOpen = siteLinks.classList.toggle("show");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+      const open = siteLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", String(open));
     });
-
-    siteLinks.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    siteLinks.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         siteLinks.classList.remove("show");
         menuButton.setAttribute("aria-expanded", "false");
@@ -372,13 +477,13 @@ nav{flex-wrap:wrap;padding:12px 0}
 
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
-      const targetId = link.getAttribute("href");
-      if (!targetId || targetId === "#") return;
-      const target = document.getElementById(decodeURIComponent(targetId.slice(1)));
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.getElementById(decodeURIComponent(href.slice(1)));
       if (!target) return;
       event.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (history.replaceState) history.replaceState(null, "", targetId);
+      if (history.replaceState) history.replaceState(null, "", href);
     });
   });
 
@@ -386,9 +491,9 @@ nav{flex-wrap:wrap;padding:12px 0}
   if (bookingForm) {
     bookingForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      const val = function (id) {
-        const field = document.getElementById(id);
-        return field ? field.value.trim() : "";
+      const val = id => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : "";
       };
       const message = [
         "Hello Ranthambore Edge! Booking Enquiry:",
@@ -401,8 +506,7 @@ nav{flex-wrap:wrap;padding:12px 0}
         "Date: " + val("date"),
         "Vehicle: " + val("vehicle")
       ].join("\n");
-      const whatsappUrl = "https://wa.me/919828774146?text=" + encodeURIComponent(message);
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      window.open("https://wa.me/919828774146?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
     });
   }
 })();
